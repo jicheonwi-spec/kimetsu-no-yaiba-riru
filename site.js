@@ -111,9 +111,29 @@ function displayDescription(title, content) {
 
 function renderPortraits(name) {
   const portraits = element('div', undefined, 'portrait-pair');
-  portraits.append(element('figure', '프로필 사진', 'portrait'));
+  const profile = element('figure', undefined, 'portrait-column profile-portrait');
+  profile.append(element('figcaption', '프로필 사진'));
+  const profileSrc = globalThis.kimetsuProfileImages?.[name];
+  if (profileSrc) {
+    const frame = element('a', undefined, 'portrait profile-frame');
+    frame.href = profileSrc;
+    frame.target = '_blank';
+    frame.rel = 'noopener';
+    const image = element('img');
+    image.alt = name + ' 프로필 사진';
+    image.decoding = 'async';
+    image.addEventListener('error', () => {
+      frame.replaceWith(element('p', '이미지를 불러올 수 없습니다', 'portrait profile-frame original-empty'));
+    }, { once: true });
+    image.src = profileSrc;
+    frame.append(image);
+    profile.append(frame);
+  } else {
+    profile.append(element('p', '이미지 없음', 'portrait profile-frame original-empty'));
+  }
+  portraits.append(profile);
 
-  const figure = element('figure', undefined, 'original-portrait');
+  const figure = element('figure', undefined, 'portrait-column original-portrait');
   figure.append(element('figcaption', '원본 이미지'));
   const original = globalThis.kimetsuOriginalImages?.[name];
   if (!original) {
