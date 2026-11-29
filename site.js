@@ -109,29 +109,38 @@ function displayDescription(title, content) {
   return section;
 }
 
-function renderPortraits(name) {
-  const portraits = element('div', undefined, 'portrait-pair');
-  const profile = element('figure', undefined, 'portrait-column profile-portrait');
-  profile.append(element('figcaption', '프로필 사진'));
-  const profileSrc = globalThis.kimetsuProfileImages?.[name];
-  if (profileSrc) {
+function renderSquarePortrait(name, label, className, src) {
+  const portrait = element('figure', undefined, 'portrait-column ' + className);
+  portrait.append(element('figcaption', label));
+  if (src) {
     const frame = element('a', undefined, 'portrait profile-frame');
-    frame.href = profileSrc;
+    frame.href = src;
     frame.target = '_blank';
     frame.rel = 'noopener';
     const image = element('img');
-    image.alt = name + ' 프로필 사진';
+    image.alt = name + ' ' + label;
     image.decoding = 'async';
     image.addEventListener('error', () => {
       frame.replaceWith(element('p', '이미지를 불러올 수 없습니다', 'portrait profile-frame original-empty'));
     }, { once: true });
-    image.src = profileSrc;
+    image.src = src;
     frame.append(image);
-    profile.append(frame);
+    portrait.append(frame);
   } else {
-    profile.append(element('p', '이미지 없음', 'portrait profile-frame original-empty'));
+    portrait.append(element('p', '이미지 없음', 'portrait profile-frame original-empty'));
   }
-  portraits.append(profile);
+  return portrait;
+}
+
+function renderPortraits(name) {
+  const portraits = element('div', undefined, 'portrait-pair');
+  const profileSrc = globalThis.kimetsuProfileImages?.[name];
+  portraits.append(renderSquarePortrait(name, '프로필 사진', 'profile-portrait', profileSrc));
+
+  if (name === '츠유리 카나오' || name === '칸자키 아오이') {
+    const halfBodySrc = 'images/half/' + encodeURIComponent(name) + '.png';
+    portraits.append(renderSquarePortrait(name, '반신 사진', 'half-body-portrait', halfBodySrc));
+  }
 
   const figure = element('figure', undefined, 'portrait-column original-portrait');
   figure.append(element('figcaption', '원본 이미지'));
