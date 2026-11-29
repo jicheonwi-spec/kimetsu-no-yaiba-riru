@@ -1016,12 +1016,12 @@ globalThis.kimetsuOriginalImages = {
     "height": 533
   },
   "시나즈가와 테이코": {
-    "src": "images/original/f24ed246afb0.webp",
-    "source": "https://kimetsu-no-yaiba.fandom.com/wiki/Teiko_Shinazugawa",
-    "credit": "팬덤",
+    "src": "images/original/teiko-shinazugawa-anime.jpg",
+    "source": "https://www.ndmart.net/post/every-character-in-demon-slayer-kimetsu-no-yaiba-part2",
+    "credit": "애니메이션 장면 · NDMart",
     "kind": "애니메이션",
-    "width": 300,
-    "height": 171
+    "width": 1919,
+    "height": 1079
   },
   "시나즈가와 히로시": {
     "src": "images/original/a169deb8e3e0.webp",
