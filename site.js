@@ -109,6 +109,44 @@ function displayDescription(title, content) {
   return section;
 }
 
+function renderPortraits(name) {
+  const portraits = element('div', undefined, 'portrait-pair');
+  portraits.append(element('figure', '프로필 사진', 'portrait'));
+
+  const figure = element('figure', undefined, 'original-portrait');
+  figure.append(element('figcaption', '원본 이미지'));
+  const original = globalThis.kimetsuOriginalImages?.[name];
+  if (!original) {
+    figure.append(element('p', '이미지 없음', 'portrait original-empty'));
+  } else {
+    const frame = element('a', undefined, 'portrait original-frame');
+    frame.href = original.src;
+    frame.target = '_blank';
+    frame.rel = 'noopener';
+    const image = element('img');
+    image.src = original.src;
+    image.alt = name + ' 원본 이미지';
+    if (original.width && original.height) {
+      image.width = original.width;
+      image.height = original.height;
+    }
+    image.decoding = 'async';
+    image.addEventListener('error', () => {
+      frame.replaceWith(element('p', '이미지를 불러올 수 없습니다', 'portrait original-empty'));
+    }, { once: true });
+    frame.append(image);
+    figure.append(frame);
+
+    const source = element('a', original.credit + ' · ' + original.kind, 'original-credit');
+    source.href = original.source;
+    source.target = '_blank';
+    source.rel = 'noopener';
+    figure.append(source);
+  }
+  portraits.append(figure);
+  return portraits;
+}
+
 function renderDetail(item, isCharacter) {
   detail.replaceChildren();
   if (!item) {
@@ -127,7 +165,7 @@ function renderDetail(item, isCharacter) {
   if (isCharacter) labels.append(statusBadge(item.status));
   const intro = element('div');
   intro.append(labels, heading, element('p', item.short, 'subtitle'));
-  if (isCharacter) identity.append(element('figure', '프로필 사진', 'portrait'));
+  if (isCharacter) identity.append(renderPortraits(item.name));
   identity.append(intro);
 
   const tags = element('ul', undefined, 'tags');
