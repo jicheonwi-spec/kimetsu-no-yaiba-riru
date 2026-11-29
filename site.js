@@ -1,7 +1,7 @@
 const byId = (id) => document.getElementById(id);
 const lengthOf = (value) => Array.from(value).length;
 const lengthLabel = (value) => `${lengthOf(value).toLocaleString('ko-KR')}자`;
-const fields = ['성별', '나이', '외모', '직업', '무기', '기술', '성격', '행동', '말투', '특징'];
+const fields = ['성별', '나이', '외모', '몸매', '직업', '무기', '기술', '성격', '행동', '말투', '특징'];
 const worldText = kimetsuWorld.map(([title, body]) => `${title}\n${body}`).join('\n\n');
 const routes = { world: '세계관', characters: '캐릭터', lore: '세부 설정 로어북' };
 const lists = { characters: kimetsuCharacters, lore: kimetsuLore };
