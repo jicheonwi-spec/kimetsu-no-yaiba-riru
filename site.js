@@ -82,6 +82,16 @@ function normalized(value) {
   return value.normalize('NFKC').toLocaleLowerCase('ko-KR').replace(/\s+/g, '');
 }
 
+function searchPriority(item, query) {
+  if (!query) return 0;
+  const name = normalized(item.name);
+  if (name === query) return 0;
+  if (name.includes(query)) return 1;
+  if (item.keywords.some((keyword) => normalized(keyword).includes(query))) return 2;
+  const descriptions = [item.short, item.body, item.past, ...fields.map((field) => item[field])];
+  return descriptions.some((value) => value && normalized(value).includes(query)) ? 3 : -1;
+}
+
 function configureFilters(page) {
   const state = filters[page];
   const groups = [...new Set(lists[page].map((item) => item.group))];
@@ -142,7 +152,7 @@ function renderDetail(item, isCharacter) {
   actions.append(copyButton('항목 전체 복사', fullText, true), copyButton('기본 설명 복사', basicText), element('span', lengthLabel(basicText), 'measure'));
   const definitions = element('dl', undefined, 'fields');
   for (const key of descriptions) {
-    definitions.append(element('dt', key), element('dd', item[key] || '—'));
+    definitions.append(element('dt', key), element('dd', item[key]));
   }
   detail.append(displayDescription('기본 설명', definitions));
   if (item.past) {
@@ -158,11 +168,12 @@ function renderCatalog(page, name) {
   const isCharacter = page === 'characters';
   const state = filters[page];
   const query = normalized(state.query.trim());
-  const items = lists[page].filter((item) => {
-    return (!state.group || state.group === item.group)
-      && (!state.life || state.life === item.status)
-      && (!query || normalized([item.name, item.short, ...item.keywords, item.body, item.특징, item.기술, item.past].join(' ')).includes(query));
-  });
+  const items = lists[page]
+    .filter((item) => (!state.group || state.group === item.group) && (!state.life || state.life === item.status))
+    .map((item) => ({ item, priority: searchPriority(item, query) }))
+    .filter(({ priority }) => priority >= 0)
+    .sort((left, right) => left.priority - right.priority)
+    .map(({ item }) => item);
   const selected = items.find((item) => item.name === name) || items[0];
   byId('results').textContent = `${items.length.toLocaleString('ko-KR')}개 항목`;
   const entries = byId('entries');
