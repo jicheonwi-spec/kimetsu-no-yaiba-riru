@@ -24,5 +24,18 @@ globalThis.kimetsuProfileImages = {
   "우부야시키 카가야": "images/profiles/%EC%9A%B0%EB%B6%80%EC%95%BC%EC%8B%9C%ED%82%A4%20%EC%B9%B4%EA%B0%80%EC%95%BC.png",
   "한텐구": "images/profiles/%ED%95%9C%ED%85%90%EA%B5%AC.png",
   "나키메": "images/profiles/%EB%82%98%ED%82%A4%EB%A9%94.png",
-  "칸자키 아오이": "images/profiles/%EC%B9%B8%EC%9E%90%ED%82%A4%20%EC%95%84%EC%98%A4%EC%9D%B4.png"
+  "규타로": "images/profiles/%EA%B7%9C%ED%83%80%EB%A1%9C.png",
+  "굣코": "images/profiles/%EA%B5%A3%EC%BD%94.png",
+  "카이가쿠": "images/profiles/%EC%B9%B4%EC%9D%B4%EA%B0%80%EC%BF%A0.png",
+  "쿠와지마 지고로": "images/profiles/%EC%BF%A0%EC%99%80%EC%A7%80%EB%A7%88%20%EC%A7%80%EA%B3%A0%EB%A1%9C.png",
+  "우로코다키 사콘지": "images/profiles/%EC%9A%B0%EB%A1%9C%EC%BD%94%EB%8B%A4%ED%82%A4%20%EC%82%AC%EC%BD%98%EC%A7%80.png",
+  "츠기쿠니 요리이치": "images/profiles/%EC%B8%A0%EA%B8%B0%EC%BF%A0%EB%8B%88%20%EC%9A%94%EB%A6%AC%EC%9D%B4%EC%B9%98.png",
+  "엔무": "images/profiles/%EC%97%94%EB%AC%B4.png",
+  "루이": "images/profiles/%EB%A3%A8%EC%9D%B4.png",
+  "렌고쿠 신쥬로": "images/profiles/%EB%A0%8C%EA%B3%A0%EC%BF%A0%20%EC%8B%A0%EC%A5%AC%EB%A1%9C.png",
+  "우부야시키 아마네": "images/profiles/%EC%9A%B0%EB%B6%80%EC%95%BC%EC%8B%9C%ED%82%A4%20%EC%95%84%EB%A7%88%EB%84%A4.png",
+  "칸자키 아오이": "images/profiles/%EC%B9%B8%EC%9E%90%ED%82%A4%20%EC%95%84%EC%98%A4%EC%9D%B4.png",
+  "하가네즈카 호타루": "images/profiles/%ED%95%98%EA%B0%80%EB%84%A4%EC%A6%88%EC%B9%B4%20%ED%98%B8%ED%83%80%EB%A3%A8.png",
+  "사비토": "images/profiles/%EC%82%AC%EB%B9%84%ED%86%A0.png",
+  "마코모": "images/profiles/%EB%A7%88%EC%BD%94%EB%AA%A8.png"
 };
